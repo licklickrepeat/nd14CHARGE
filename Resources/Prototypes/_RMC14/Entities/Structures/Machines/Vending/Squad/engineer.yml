@@ -25,7 +25,6 @@
       - id: RMCSentry
         recommended: true
       - id: RMCTesla
-      - id: RMCPlantedFlag
       - id: RMCSentryFire
       - id: RMCM271A2BruteLauncherRigFilled
         name: M6H-BRUTE Breaching Launcher

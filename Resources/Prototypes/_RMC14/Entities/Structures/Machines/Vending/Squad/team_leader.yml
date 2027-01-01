@@ -15,6 +15,10 @@
     jobs:
     - CMFireteamLeader
     sections:
+    - name: Handheld Defense
+      choices:  { CMHandheldDefense : 1 }
+      entries:
+      - id: RMCPlantedFlag
     - name: Explosives
       entries:
       - id: CMPacketGrenadeHighExplosiveFilled
