@@ -2,7 +2,7 @@
   parent: BaseStructureDynamic
   id: NDTacticalCrateCart
   name: тактическая грузовая тележка
-  description: Вездеходная платформа на усиленных колесах с грузовым контейнером и креплениями для эвакуации раненых поверх крышки.
+  description: Вездеходная платформа на усиленных колесах с грузовым контейнером
   components:
   - type: Sprite
     sprite: _ND/Structures/Storage/Crates/tacticalcrate.rsi
@@ -27,29 +27,37 @@
   - type: ContainerContainer
     containers:
       entity_storage: !type:Container
-  - type: Strap
-    position: Down
-    rotation: 90
-    buckleOffset: "0,0.15"
-    buckleOnInteractHand: False
-    modifyBuckleDrawDepth: false
-  - type: RMCStrapNoDrawDepthChange
-  - type: RMCRetargetBucklePull
   - type: InteractedBlacklist
     blacklist:
       components:
       - Xeno
   - type: Physics
     bodyType: Dynamic
+  - type: Damageable
+    damageContainer: StructuralInorganic
+  - type: Corrodible
+    timeToApply: 4
+    structure: true
+  - type: RMCContainerEmptyOnDestruction
+  - type: Destructible
+    thresholds:
+    - trigger:
+        !type:DamageTrigger
+        damage: 100
+      behaviors:
+      - !type:DoActsBehavior
+        acts: ["Destruction"]
+      - !type:PlaySoundBehavior
+        sound:
+          collection: MetalBreak
   - type: Fixtures
     fixtures:
       fix1:
         shape:
           !type:PhysShapeAabb
-          bounds: "-0.35,-0.35,0.35,0.35"
-        density: 5
+          bounds: "-0.4,-0.4,0.4,0.29"
+        density: 5 
         mask:
-        - MobMask
+        - CrateMask
         layer:
-        - MobLayer
-        hard: false
+        - MachineLayer
