@@ -1,0 +1,55 @@
+- type: entity
+  parent: BaseStructureDynamic
+  id: NDTacticalCrateCart
+  name: тактическая грузовая тележка
+  description: Вездеходная платформа на усиленных колесах с грузовым контейнером и креплениями для эвакуации раненых поверх крышки.
+  components:
+  - type: Sprite
+    sprite: _ND/Structures/Storage/Crates/tacticalcrate.rsi
+    noRot: true
+    layers:
+    - state: base
+      map: ["enum.StorageVisualLayers.Base"]
+    - state: closed
+      map: ["enum.StorageVisualLayers.Door"]
+  - type: Icon
+    sprite: _ND/Structures/Storage/Crates/tacticalcrate.rsi
+    state: icon
+  - type: Appearance
+  - type: EntityStorageVisuals
+    stateDoorOpen: open
+    stateDoorClosed: closed
+  - type: EntityStorage
+    capacity: 30  ## вмещает вес 30, это 30 рюкзаков или предметы на сумму веса 30
+    whitelist:
+      components:
+      - Item
+  - type: ContainerContainer
+    containers:
+      entity_storage: !type:Container
+  - type: Strap
+    position: Down
+    rotation: 90
+    buckleOffset: "0,0.15"
+    buckleOnInteractHand: False
+    modifyBuckleDrawDepth: false
+  - type: RMCStrapNoDrawDepthChange
+  - type: RMCRetargetBucklePull
+  - type: InteractedBlacklist
+    blacklist:
+      components:
+      - Xeno
+  - type: Physics
+    bodyType: Dynamic
+  - type: Fixtures
+    fixtures:
+      fix1:
+        shape:
+          !type:PhysShapeAabb
+          bounds: "-0.35,-0.35,0.35,0.35"
+        density: 5
+        mask:
+        - MobMask
+        layer:
+        - MobLayer
+        hard: false

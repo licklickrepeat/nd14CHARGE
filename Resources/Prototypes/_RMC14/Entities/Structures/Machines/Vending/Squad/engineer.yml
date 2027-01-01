@@ -34,6 +34,13 @@
       entries:
       - id: RMCEngineeringUpgrade
         points: 15
+## ND part START       
+    - name: Tactical Supply
+      choices: { NDTacticalSupply: 1 }
+      entries:
+      - id: NDTacticalCrateCart
+        points: 30
+## ND part END
     - name: Engineering Supplies
       entries:
     #- id: CMAirlockCircuitBoard
